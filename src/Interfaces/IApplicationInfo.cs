@@ -14,6 +14,6 @@ public interface IApplicationInfo
 
     string Copyright { get; }
 
-    /// <summary>The .NET runtime and platform, e.g. ".NET 10.0.1, linux-x64", for bug reports.</summary>
+    /// <summary>The .NET runtime and platform, e.g. ".NET 11.0.1, linux-x64", for bug reports.</summary>
     string Runtime { get; }
 }

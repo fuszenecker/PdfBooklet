@@ -1,6 +1,6 @@
 # PdfBooklet
 
-Turn any PDF into a print-ready 2-up booklet. PdfBooklet puts two pages on each side of a sheet, in the order that makes them read correctly once the stack is folded in the middle. Built with .NET 10 and Avalonia UI, for Windows, Linux and macOS.
+Turn any PDF into a print-ready 2-up booklet. PdfBooklet puts two pages on each side of a sheet, in the order that makes them read correctly once the stack is folded in the middle. Built with .NET 11 and Avalonia UI, for Windows, Linux and macOS.
 
 ![PdfBooklet main window](docs/images/main-window.png)
 
@@ -72,7 +72,7 @@ Settings files of earlier versions (`appsettings.json`) are not read.
 
 ## Building and testing
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ```bash
 dotnet build src/PdfBooklet.csproj

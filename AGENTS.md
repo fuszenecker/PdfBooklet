@@ -1,6 +1,6 @@
 # PdfBooklet — Agent Guidelines
 
-Cross-platform desktop app (.NET 10, Avalonia) that turns a PDF into a print-ready 2-up booklet.
+Cross-platform desktop app (.NET 11, Avalonia) that turns a PDF into a print-ready 2-up booklet.
 Flow: open a PDF → adjust sheet/layout/output settings (live preview) → export.
 
 ## Architecture
@@ -124,5 +124,5 @@ The application icon is `src/Assets/pdfbooklet-icon.png` / `.ico`; the installer
 - Register everything in `Composition/ServiceCollectionExtensions.cs`; the container is built in
   `App.axaml.cs`. Never use `new` for services outside the composition root and tests.
 - Nullable reference types are enabled; no `null!` suppressions without justification.
-- Target framework `net10.0`; compiled Avalonia bindings are on by default — keep bindings compile-time safe.
+- Target framework `net11.0`; compiled Avalonia bindings are on by default — keep bindings compile-time safe.
 - Package versions live in `Directory.Packages.props`; the version number lives in `version.txt` (never in `.csproj`).

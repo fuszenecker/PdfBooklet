@@ -2,6 +2,12 @@
 
 The notes of every release, the newest first. A section belongs to a version without its BUILD number (`## 1.1.0`): the releases of the same code (1.1.0.0, 1.1.0.1, …) share it. The release workflow puts the section of the tag into the GitHub release, with the downloads, and refuses a tag that has no section; CI fails when the version in `version.txt` has none. A paragraph or an item is one line: GitHub shows every line break of a release.
 
+## 1.4.0
+
+- **PdfBooklet runs on .NET 11** (it was .NET 10). The installers bring the runtime with them, so there is nothing else to install; only building PdfBooklet from source now needs the .NET 11 SDK.
+- The libraries it is built on are updated: Avalonia 12.2.2 (the user interface), PDFsharp 6.5.1 (reading and writing PDF files) and Promptuarium.Serializer 8.5.4 (the settings).
+- Nothing changes in how you use it. Your settings are kept, and `settings.prmt` stays a `PRMT:CFG1-LE` container, so earlier versions of PdfBooklet can still read it.
+
 ## 1.3.0
 
 - **Print straight from the export.** After exporting, PdfBooklet opens the booklet in a PDF viewer, where you print it (double-sided, flip on short edge, 100 %). The "Export complete" message is no longer shown then; the status bar confirms the export, and if the viewer cannot be started, a message says so and shows where the booklet is.
