@@ -42,7 +42,7 @@ jobs:
     name: Version and release notes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The scripts name the installers after the version, so the tag must be the version of version.txt
       - name: Check the version
@@ -60,7 +60,7 @@ jobs:
           ./scripts/Release-Notes.sh "${GITHUB_REF_NAME}" > release-notes.md
           cat release-notes.md
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-notes
           path: release-notes.md
@@ -71,8 +71,8 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
       - run: dotnet test PdfBooklet.slnx --configuration Release --verbosity normal
@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Resolve version from tag
         id: version
@@ -94,7 +94,7 @@ jobs:
           echo "Resolved version: ${version}"
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
 
@@ -107,7 +107,7 @@ jobs:
           ls -lh installer/deb/pdfbooklet_${{ steps.version.outputs.version }}_*.deb
 
       - name: Upload .deb installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deb-installer
           path: installer/deb/*.deb
@@ -135,7 +135,7 @@ jobs:
           rpmbuild --version
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Resolve version from tag
         id: version
@@ -145,7 +145,7 @@ jobs:
           echo "Resolved version: ${version}"
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
 
@@ -164,7 +164,7 @@ jobs:
           test -x /usr/lib/pdfbooklet/PdfBooklet
 
       - name: Upload .rpm installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rpm-installer
           path: installer/rpm/x86_64/*.rpm
@@ -176,7 +176,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Resolve version from tag
         id: version
@@ -187,7 +187,7 @@ jobs:
           echo "Resolved version: ${version}"
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
 
@@ -212,7 +212,7 @@ jobs:
           ls -lh installer/nsis/PdfBooklet-${{ steps.version.outputs.version }}-win-x64-setup.exe
 
       - name: Upload Windows installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-installer
           path: installer/nsis/PdfBooklet-*-win-x64-setup.exe
@@ -224,7 +224,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Resolve version from tag
         id: version
@@ -234,7 +234,7 @@ jobs:
           echo "Resolved version: ${version}"
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
 
@@ -247,7 +247,7 @@ jobs:
           ls -lh installer/dmg/PdfBooklet-${{ steps.version.outputs.version }}-osx-arm64.dmg
 
       - name: Upload macOS installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: macos-installer
           path: installer/dmg/PdfBooklet-*-osx-arm64.dmg
@@ -259,12 +259,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Download all installer artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts
 
